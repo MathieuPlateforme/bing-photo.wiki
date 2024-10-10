@@ -83,7 +83,6 @@ classDiagram
       +int id
       +string username
       +string password
-      +string role
       +hashPassword()
       +validatePassword()
     }
