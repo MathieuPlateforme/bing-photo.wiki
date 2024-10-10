@@ -380,12 +380,57 @@ sequenceDiagram
     end
 ```
 
+Diagramme de séquence killerFeature photos similaires 
+
+```mermaid
+sequenceDiagram
+    participant User as Utilisateur
+    participant FrontEnd as Interface Utilisateur
+    participant API_Gateway as API Gateway
+    participant GalleryService as Gallery Service
+    participant DB as PostgreSQL
+    participant BackgroundJob as Tâche de Fond
+
+    User->>FrontEnd: Clique sur le bouton "Détecter les photos similaires"
+    FrontEnd->>API_Gateway: Envoie une requête de détection
+    API_Gateway->>GalleryService: Transmet la demande de détection
+    GalleryService->>DB: Récupère les pHash des photos de l'utilisateur
+    GalleryService->>BackgroundJob: Déclenche la comparaison des photos
+    BackgroundJob->>DB: Accède aux pHash pour trouver les correspondances
+    BackgroundJob->>GalleryService: Identifie les groupes de photos similaires
+    GalleryService->>DB: Met à jour les informations de groupes de photos
+    GalleryService->>API_Gateway: Répond avec les résultats de la détection
+    API_Gateway->>FrontEnd: Retourne les résultats à l'interface utilisateur
+    FrontEnd->>User: Affiche les groupes de photos similaires détectés
+```
+
 5. Système de Fichiers (Filesystem Local)
 
 Description : Le système de fichiers local est utilisé pour stocker physiquement les fichiers. Les données binaires (photos, vidéos) sont enregistrées et récupérées ici via l'API S3-like.
 
 Rôle : Héberger les fichiers uploadés par les utilisateurs.
 Servir de stockage persistant pour les données binaires.
+
+Diagramme de séquence de la création d'un bucket
+
+```mermaid
+sequenceDiagram
+    participant User as Utilisateur
+    participant API_Gateway as API Gateway
+    participant S3API as API S3-like
+    participant StorageHandler as Storage Handler
+    participant FileSystem as Filesystem
+
+    User ->> API_Gateway: Requête pour créer un nouveau bucket
+    API_Gateway ->> S3API: Transmet la requête pour créer un nouveau bucket
+    S3API ->> StorageHandler: Valide le nom du bucket en regardant dans le file système
+    StorageHandler ->> FileSystem: Regarde si un dossier avec le nom du bucket existe
+    FileSystem -->> StorageHandler: Réponse (le bucket n'existe pas)
+    StorageHandler ->> FileSystem: Créer un dossier pour le nouveau bucket
+    FileSystem -->> StorageHandler: Confirmation de la création du bucket
+    S3API -->> API_Gateway: Bucket crée avec succès
+    API_Gateway -->> User: Bucket crée avec succès
+```
 
 Fonctionnement Global :
 
