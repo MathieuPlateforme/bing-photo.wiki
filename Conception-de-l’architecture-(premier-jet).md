@@ -417,19 +417,26 @@ Diagramme de séquence de la création d'un bucket
 sequenceDiagram
     participant User as Utilisateur
     participant API_Gateway as API Gateway
+    participant GalleryService as Gallery Service
     participant S3API as API S3-like
-    participant StorageHandler as Storage Handler
     participant FileSystem as Filesystem
 
-    User ->> API_Gateway: Requête pour créer un nouveau bucket
-    API_Gateway ->> S3API: Transmet la requête pour créer un nouveau bucket
-    S3API ->> StorageHandler: Valide le nom du bucket en regardant dans le file système
-    StorageHandler ->> FileSystem: Regarde si un dossier avec le nom du bucket existe
-    FileSystem -->> StorageHandler: Réponse (le bucket n'existe pas)
-    StorageHandler ->> FileSystem: Créer un dossier pour le nouveau bucket
-    FileSystem -->> StorageHandler: Confirmation de la création du bucket
-    S3API -->> API_Gateway: Bucket crée avec succès
-    API_Gateway -->> User: Bucket crée avec succès
+    User ->> API_Gateway: Request to create a new bucket (bucket name)
+    API_Gateway ->> GalleryService: Check if bucket name exists in the database
+    GalleryService ->> GalleryService: Query database for existing bucket
+    alt Bucket exists
+        GalleryService -->> API_Gateway: Return error (bucket already exists)
+        API_Gateway -->> User: Bucket creation failed (already exists)
+    else Bucket does not exist
+        GalleryService ->> S3API: Proceed to create a new bucket
+        S3API ->> FileSystem: Create a directory for the new bucket
+        FileSystem -->> S3API: Confirmation of directory creation
+        S3API ->> GalleryService: Inform about successful directory creation
+        GalleryService ->> GalleryService: Insert new bucket metadata into the database
+        GalleryService -->> API_Gateway: Bucket creation successful
+        API_Gateway -->> User: Bucket created successfully
+    end
+
 ```
 
 Fonctionnement Global :
