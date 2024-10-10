@@ -25,7 +25,7 @@ graph TD
     API_Service -->|Upload, Download| GalleryService
     GalleryService -->|Stockage de Fichiers| S3API
     S3API -->|Sauvegarde des Fichiers| FileSystem
-    GalleryService -->|Gestion des Métadonnées| GalleryDB
+    GalleryService -->|Gestion des Métadonnées| S3API
     
     API_Service -->|Authentification| AuthService
     AuthService -->|Stockage des Utilisateurs| AuthDB
