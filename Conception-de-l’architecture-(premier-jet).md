@@ -417,24 +417,24 @@ Diagramme de séquence de la création d'un bucket
 sequenceDiagram
     participant User as Utilisateur
     participant API_Gateway as API Gateway
-    participant GalleryService as Gallery Service
+    participant GalleryService as Service de Galerie
     participant S3API as API S3-like
-    participant FileSystem as Filesystem
+    participant FileSystem as Système de Fichiers
 
-    User ->> API_Gateway: Request to create a new bucket (bucket name)
-    API_Gateway ->> GalleryService: Check if bucket name exists in the database
-    GalleryService ->> GalleryService: Query database for existing bucket
-    alt Bucket exists
-        GalleryService -->> API_Gateway: Return error (bucket already exists)
-        API_Gateway -->> User: Bucket creation failed (already exists)
-    else Bucket does not exist
-        GalleryService ->> S3API: Proceed to create a new bucket
-        S3API ->> FileSystem: Create a directory for the new bucket
-        FileSystem -->> S3API: Confirmation of directory creation
-        S3API ->> GalleryService: Inform about successful directory creation
-        GalleryService ->> GalleryService: Insert new bucket metadata into the database
-        GalleryService -->> API_Gateway: Bucket creation successful
-        API_Gateway -->> User: Bucket created successfully
+    User ->> API_Gateway: Demande de création d'un nouveau bucket (nom du bucket)
+    API_Gateway ->> GalleryService: Vérifier si le nom du bucket existe dans la base de données
+    GalleryService ->> GalleryService: Requête à la base de données pour vérifier l'existence du bucket
+    alt Le bucket existe
+        GalleryService -->> API_Gateway: Retourner une erreur (le bucket existe déjà)
+        API_Gateway -->> User: Échec de la création du bucket (existe déjà)
+    else Le bucket n'existe pas
+        GalleryService ->> S3API: Procéder à la création d'un nouveau bucket
+        S3API ->> FileSystem: Créer un répertoire pour le nouveau bucket
+        FileSystem -->> S3API: Confirmation de la création du répertoire
+        S3API ->> GalleryService: Informer de la création réussie du répertoire
+        GalleryService ->> GalleryService: Insérer les métadonnées du nouveau bucket dans la base de données
+        GalleryService -->> API_Gateway: Création du bucket réussie
+        API_Gateway -->> User: Bucket créé avec succès
     end
 
 ```
