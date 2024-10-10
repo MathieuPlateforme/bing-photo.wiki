@@ -146,22 +146,17 @@ classDiagram
       +string username
     }
 
-    class Media {
-      +int id
-      +string mediaPath
-      +string type
-      +int userId
-    }
-
     class Album {
       +int id
       +string name
       +int userId
+      +string mediaPath
+      +string type
     }
 
     class AlbumsMedia {
       +int albumId
-      +int mediaId
+      +string mediaPath
     }
 
     class Access {
@@ -183,11 +178,11 @@ classDiagram
     }
 
     %% Relations
-    User "1" -- "many" Media : "Possède"
     User "1" -- "many" Album : "Crée"
-    Album "many" -- "many" Media : "Contient"
-    Access "1" -- "1" Media : "Gère"
+    Album "many" -- "many" AlbumsMedia : "Contient"
+    Access "1" -- "1" AlbumsMedia : "Gère"
     UserAccess "many" -- "1" Access : "Accède"
+
 ```
 Diagramme de séquence lien
 
