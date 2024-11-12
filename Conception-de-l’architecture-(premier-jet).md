@@ -70,6 +70,9 @@ erDiagram
         string firstName
         string lastName
         string email
+        boolean isEmailVerified
+        string googleId
+        string phoneNumber
         date birthDate
         date createdAt
         date updatedAt
@@ -81,8 +84,13 @@ classDiagram
       +int id
       +string username
       +string password
+      +string email
+      +boolean isEmailVerified
+      +string googleId
+      +string phoneNumber
       +hashPassword()
       +validatePassword()
+      +generatePasswordResetToken()
     }
 
     class JWT {
@@ -94,9 +102,22 @@ classDiagram
     }
 
     class AuthService {
-      +login(user: User)
-      +register(user: User)
+      +loginWithEmail(user: User)
+      +registerWithEmail(user: User)
+      +forgotPassword(email: string)
+      +resetPassword(token: string, newPassword: string)
+      +loginWithGoogle()
       +validateToken(token: JWT)
+    }
+
+    class EmailService {
+      +sendEmailVerification(email: string)
+      +sendPasswordResetEmail(email: string)
+    }
+
+    class GoogleAuth {
+      +authenticateWithGoogle()
+      +getGoogleUserProfile()
     }
 
     class DBManager {
@@ -107,8 +128,11 @@ classDiagram
     %% Relations
     AuthService --> User : manages
     AuthService --> JWT : handles
+    AuthService --> EmailService : uses
+    AuthService --> GoogleAuth : integrates with
     AuthService --> DBManager : interacts with
     DBManager --> User : stores
+
 ```
 Diagramme de séquence login
 
