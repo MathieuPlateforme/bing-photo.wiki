@@ -45,8 +45,6 @@ graph TD
     API_Gateway -->|Redirige pour l'authentification| AuthService[AuthService]
     API_Gateway -->|Redirige pour la gestion des galeries| GalleryService[GalleryService]
         AuthService -->|Accède à la base de données| AuthDB[(Base de données Auth)]
-    API_Gateway -->|Redirige pour le stockage des fichiers| S3Service[S3Service API S3-like]
-
 
     GalleryService -->|Stocke les fichiers| S3Service
     GalleryService -->|Accède à la base de données| GalleryDB[(Base de données Gallery)]
