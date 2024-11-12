@@ -84,6 +84,8 @@ classDiagram
       +int id
       +string username
       +string password
+      +string firstname
+      +string lastname
       +string email
       +boolean isEmailVerified
       +string googleId
