@@ -124,9 +124,10 @@ classDiagram
       +authenticateWithGoogle()
       +getGoogleUserProfile()
       +handleAuthFailure()
+    }
 
     class DBManager {
-      +connectDB()
+      +connect()
       +beginTransaction() 
       +closeConnection() 
     }
