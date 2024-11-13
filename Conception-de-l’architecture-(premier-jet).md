@@ -90,9 +90,10 @@ classDiagram
       +boolean isEmailVerified
       +string googleId
       +string phoneNumber
-      +hashPassword()
+      +date birthDate
+      +date createdAt
+      +date updatedAt
       +validatePassword()
-      +generatePasswordResetToken()
     }
 
     class JWT {
@@ -110,21 +111,36 @@ classDiagram
       +resetPassword(token: string, newPassword: string)
       +loginWithGoogle()
       +validateToken(token: JWT)
+      +generatePasswordResetToken()
     }
 
     class EmailService {
       +sendEmailVerification(email: string)
       +sendPasswordResetEmail(email: string)
+      +checkEmailStatus(email: string) 
     }
 
     class GoogleAuth {
       +authenticateWithGoogle()
       +getGoogleUserProfile()
-    }
+      +handleAuthFailure()
 
     class DBManager {
       +connect()
-      +executeQuery(query: string)
+      +beginTransaction() 
+      +closeConnection() 
+    }
+
+    class SecurityService {
+      +hashPassword(password: string)
+      +comparePassword(hashedPassword: string, password: string)
+      +generateSecureToken()
+    }
+
+    class Logger {
+      +logInfo(message: string)
+      +logError(message: string)
+      +logWarning(message: string)
     }
 
     %% Relations
@@ -133,7 +149,11 @@ classDiagram
     AuthService --> EmailService : uses
     AuthService --> GoogleAuth : integrates with
     AuthService --> DBManager : interacts with
+    AuthService --> SecurityService : uses for password hashing
+    AuthService --> Logger : logs activity
     DBManager --> User : stores
+    EmailService --> Logger : logs email activities
+    GoogleAuth --> Logger : logs Google auth attempts
 
 ```
 Diagramme de séquence login
