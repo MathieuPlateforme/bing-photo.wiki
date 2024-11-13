@@ -131,6 +131,7 @@ classDiagram
       +connect()
       +beginTransaction() 
       +closeConnection() 
+      +autoMigrate()
     }
 
     class SecurityService {
