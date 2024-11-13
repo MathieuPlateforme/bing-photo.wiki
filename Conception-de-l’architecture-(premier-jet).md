@@ -96,15 +96,17 @@ classDiagram
       +validatePassword()
     }
 
-    class JWT {
+    class JWTService {
       +string token
       +datetime expiration
       +datetime issuedAt
+      +NewJWTService()
       +generateToken()
       +verifyToken()
     }
 
     class AuthService {
+      +Initialize()
       +loginWithEmail(user: User)
       +registerWithEmail(user: User)
       +forgotPassword(email: string)
@@ -116,19 +118,21 @@ classDiagram
     }
 
     class EmailService {
+      +NewEmailService()
       +sendEmailVerification(email: string)
       +sendPasswordResetEmail(email: string)
       +checkEmailStatus(email: string) 
     }
 
     class GoogleAuth {
+      +NewGoogleAuthService()
       +authenticateWithGoogle()
       +getGoogleUserProfile()
       +handleAuthFailure()
     }
 
     class DBManager {
-      +connect()
+      +NewDBManager()
       +beginTransaction() 
       +closeConnection() 
       +autoMigrate()
