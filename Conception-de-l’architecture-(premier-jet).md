@@ -112,6 +112,7 @@ classDiagram
       +loginWithGoogle()
       +validateToken(token: JWT)
       +generatePasswordResetToken()
+      +logout()
     }
 
     class EmailService {
