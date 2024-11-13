@@ -152,7 +152,7 @@ classDiagram
 
     %% Relations
     AuthService --> User : manages
-    AuthService --> JWT : handles
+    AuthService --> JWTService : handles
     AuthService --> EmailService : uses
     AuthService --> GoogleAuth : integrates with
     AuthService --> DBManager : interacts with
