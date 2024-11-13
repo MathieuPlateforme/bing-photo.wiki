@@ -126,7 +126,7 @@ classDiagram
       +handleAuthFailure()
 
     class DBManager {
-      +connect()
+      +connectDB()
       +beginTransaction() 
       +closeConnection() 
     }
