@@ -143,6 +143,7 @@ classDiagram
       +hashPassword(password: string)
       +comparePassword(hashedPassword: string, password: string)
       +generateSecureToken()
+      +GeneratePasswordResetLink(email: string)
     }
 
     class Logger {
