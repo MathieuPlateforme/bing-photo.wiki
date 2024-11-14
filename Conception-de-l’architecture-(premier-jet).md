@@ -139,12 +139,14 @@ classDiagram
     }
 
     class SecurityService {
+      +NewSecurityService()
       +hashPassword(password: string)
       +comparePassword(hashedPassword: string, password: string)
       +generateSecureToken()
     }
 
     class Logger {
+      +NewLoggerService()
       +logInfo(message: string)
       +logError(message: string)
       +logWarning(message: string)
