@@ -73,6 +73,7 @@ erDiagram
         boolean isEmailVerified
         string googleId
         string phoneNumber
+        string resetToken
         date birthDate
         date createdAt
         date updatedAt
@@ -91,6 +92,7 @@ classDiagram
       +string googleId
       +string phoneNumber
       +date birthDate
+      +string resetToken
       +date createdAt
       +date updatedAt
       +validatePassword()
