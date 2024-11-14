@@ -70,7 +70,6 @@ erDiagram
         string firstName
         string lastName
         string email
-        boolean isEmailVerified
         string googleId
         string phoneNumber
         string resetToken
@@ -88,7 +87,6 @@ classDiagram
       +string firstname
       +string lastname
       +string email
-      +boolean isEmailVerified
       +string googleId
       +string phoneNumber
       +date birthDate
@@ -123,7 +121,6 @@ classDiagram
       +NewEmailService()
       +sendEmailVerification(email: string)
       +sendPasswordResetEmail(email: string)
-      +checkEmailStatus(email: string) 
     }
 
     class GoogleAuth {
