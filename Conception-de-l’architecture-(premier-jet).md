@@ -127,7 +127,6 @@ classDiagram
       +NewGoogleAuthService()
       +authenticateWithGoogle()
       +getGoogleUserProfile()
-      +handleAuthFailure()
     }
 
     class DBManager {
