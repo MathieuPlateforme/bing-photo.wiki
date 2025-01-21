@@ -191,7 +191,7 @@ Interagir avec l'API S3-like pour stocker et récupérer les fichiers.
 Stocker les métadonnées des fichiers dans la base de données associée (GalleryDB).
 Base de Données (GalleryDB) : Stocke les informations sur les fichiers, les albums, les droits d'accès et autres métadonnées.
 
-```mermaid
+```
 classDiagram
     class User {
       +int id
@@ -206,21 +206,37 @@ classDiagram
       +string type
     }
 
-    class AlbumsMedia {
+    class Media {
+      +int id
       +int albumId
-      +string mediaPath
+      +string path
+      +string name
+      +string type
+      +bool isFavorite
+      +string hash
     }
 
     class Access {
       +int id
-      +string mediaPath
-      +int albumId
+      +int mediaId
       +int userAccessId
       +datetime expirationDate
       +string code
       +string status
       +string link
-      +string type
+    }
+
+    class SimilarGroup {
+      +int id
+      +int userId
+      +datetime createdAt
+    }
+
+    class SimilarMedia {
+      +int id
+      +int similarGroupId
+      +int mediaId
+      +float similarityScore
     }
 
     class UserAccess {
@@ -230,11 +246,12 @@ classDiagram
     }
 
     %% Relations
-    User "1" -- "many" Album : "Crée"
-    Album "many" -- "many" AlbumsMedia : "Contient"
-    Access "1" -- "1" AlbumsMedia : "Gère"
+    User "1" -- "many" Album : "Possède"
+    Album "many" -- "many" Media : "Contient"
+    Media "1" -- "many" Access : "Est partagé avec"
     UserAccess "many" -- "1" Access : "Accède"
-
+    SimilarGroup "1" -- "many" SimilarMedia : "Regroupe"
+    Media "1" -- "many" SimilarMedia : "Est comparé"
 ```
 Diagramme de séquence lien
 
