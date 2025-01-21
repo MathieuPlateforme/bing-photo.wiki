@@ -191,7 +191,7 @@ Interagir avec l'API S3-like pour stocker et récupérer les fichiers.
 Stocker les métadonnées des fichiers dans la base de données associée (GalleryDB).
 Base de Données (GalleryDB) : Stocke les informations sur les fichiers, les albums, les droits d'accès et autres métadonnées.
 
-```
+```mermaid
 classDiagram
     class User {
       +int id
